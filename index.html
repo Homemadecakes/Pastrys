@@ -1809,40 +1809,63 @@
             if (event.key === 'Escape') closeOrderModal();
         });
 
-        // Google Sheets CSV loader: validated, resilient and tolerant of empty optional fields.
-        function parseSheet(url, label, onRows) {
-            if (!url || !window.Papa) return;
-            Papa.parse(url, {
-                download: true, header: true, skipEmptyLines: 'greedy',
-                transformHeader: h => String(h || '').trim().toLowerCase(),
-                complete: results => {
-                    if (results.errors && results.errors.length) console.warn(label + ' CSV parsing warnings:', results.errors);
-                    const rows = (results.data || []).filter(row => row && Object.values(row).some(v => String(v || '').trim()));
-                    try { onRows(rows); } catch (err) { console.error(label + ' sheet processing failed:', err); }
-                },
-                error: err => console.error(label + ' sheet download failed:', err)
-            });
-        }
+        // Google Sheets JSON API loader (Apps Script Web App)
+        const GOOGLE_SHEETS_API_URL = 'https://script.google.com/macros/s/AKfycbz1c7y4b83awytthZ-5L_8rsEpbVahOsCuIWX97NJu4JagCTywEoRf0kLNfpuqvFoXz/exec';
 
-        function loadFromGoogleSheets() {
-            parseSheet(SHEET_CONFIG.SETTINGS_CSV_URL, 'Settings', rows => {
-                rows.forEach(row => {
-                    const key = String(row.key || '').trim();
-                    if (key && Object.prototype.hasOwnProperty.call(SITE_DATA, key) && row.value != null) SITE_DATA[key] = String(row.value).trim();
-                });
-                applySiteSettings();
-            });
-            parseSheet(SHEET_CONFIG.CAKES_CSV_URL, 'Cakes', rows => {
-                const validRows = rows.filter(r => String(r.name || '').trim() && String(r.price || '').trim() && String(r.image || '').trim());
-                if (validRows.length) {
-                    CAKES_DATA = validRows.map(r => ({ ...r, name:String(r.name).trim(), category:String(r.category || 'অন্যান্য').trim(), price:String(r.price).trim(), image:String(r.image).trim(), available:String(r.available || 'Yes').trim(), flavors:String(r.flavors || '').trim(), unit:String(r.unit || 'প্রতি পাউন্ড').trim(), badge:String(r.badge || '').trim() }));
-                    renderCakes('All');
-                } else console.warn('Cakes sheet: no valid rows; retaining built-in cake data.');
-            });
-            parseSheet(SHEET_CONFIG.GALLERY_CSV_URL, 'Gallery', rows => {
-                const photos = rows.filter(r => String(r.image || '').trim()).map(r => ({ image:String(r.image).trim(), caption:String(r.caption || '').trim() }));
-                if (photos.length) { GALLERY_DATA = photos; renderGallery(); }
-            });
+        async function loadFromGoogleSheets() {
+            try {
+                const response = await fetch(GOOGLE_SHEETS_API_URL, { cache: 'no-store' });
+                if (!response.ok) throw new Error('API HTTP status: ' + response.status);
+                const data = await response.json();
+                if (!data || data.success !== true) throw new Error(data && data.error ? data.error : 'Invalid API response');
+
+                // Settings: update only known site settings; keep defaults for blank values.
+                if (data.settings && typeof data.settings === 'object') {
+                    Object.keys(data.settings).forEach(key => {
+                        if (Object.prototype.hasOwnProperty.call(SITE_DATA, key) && data.settings[key] != null && String(data.settings[key]).trim() !== '') {
+                            SITE_DATA[key] = String(data.settings[key]).trim();
+                        }
+                    });
+                    applySiteSettings();
+                }
+
+                // Match existing embedded images by ID/name so blank Sheet image_url values
+                // do not remove the original photos already included in this HTML.
+                if (Array.isArray(data.cakes) && data.cakes.length) {
+                    const originalCakes = CAKES_DATA.slice();
+                    const byId = new Map(originalCakes.map(c => [String(c.id || ''), c]));
+                    const byName = new Map(originalCakes.map(c => [String(c.name || '').trim(), c]));
+                    const mapped = data.cakes.filter(c => c && String(c.name || '').trim()).map(c => {
+                        const fallback = byId.get(String(c.id || '')) || byName.get(String(c.name || '').trim()) || {};
+                        const available = c.available === false || String(c.available).toLowerCase() === 'no' ? 'No' : 'Yes';
+                        return {
+                            ...fallback, ...c,
+                            id: c.id || fallback.id || '',
+                            name: String(c.name || fallback.name || '').trim(),
+                            category: String(c.category || fallback.category || 'অন্যান্য').trim(),
+                            price: c.price != null && String(c.price).trim() !== '' ? String(c.price).trim() : (fallback.price || 'দাম জানতে যোগাযোগ করুন'),
+                            image: String(c.image || fallback.image || '').trim(),
+                            flavors: String(c.flavors || fallback.flavors || '').trim(),
+                            description: String(c.description || fallback.description || '').trim(),
+                            badge: String(c.badge || fallback.badge || '').trim(),
+                            unit: String(c.unit || fallback.unit || 'ওজন ও দামের জন্য যোগাযোগ করুন').trim(),
+                            available: available
+                        };
+                    });
+                    if (mapped.length) { CAKES_DATA = mapped; renderCakes('All'); }
+                }
+
+                // Gallery images are optional and only replace the local gallery when present.
+                if (Array.isArray(data.gallery) && data.gallery.length) {
+                    const photos = data.gallery.filter(x => x && String(x.image || '').trim()).map(x => ({
+                        image: String(x.image).trim(), caption: String(x.caption || '').trim()
+                    }));
+                    if (photos.length) { GALLERY_DATA = photos; renderGallery(); }
+                }
+                console.info('Google Sheets API connected successfully.');
+            } catch (error) {
+                console.warn('Google Sheets API connection failed; using built-in website data.', error);
+            }
         }
 
         applySiteSettings();
