@@ -14,8 +14,6 @@
     <!-- Font Awesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     
-    <!-- PapaParse for reading Google Sheet CSV effortlessly -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
 
     <style>
         :root {
@@ -660,11 +658,26 @@
 
         .cakes-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
-            gap: 26px;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+            align-items: stretch;
         }
+        @media (max-width: 480px) {
+            .cakes-grid { gap: 10px; }
+            .cake-info { padding: 12px; }
+            .cake-img-wrap { height: 160px; }
+            .cake-title { font-size: 1rem; }
+            .cake-flavors { font-size: .82rem; margin-bottom: 10px; }
+            .cake-bottom { flex-direction: column; align-items: stretch; gap: 8px; }
+            .btn-wa-card { justify-content: center; padding: 8px 10px; }
+            .cake-price { font-size: 1rem; }
+        }
+        .cakes-more-wrap { display:flex; justify-content:center; margin:24px 0 8px; }
+        .cakes-more-btn { border:0; border-radius:999px; padding:12px 28px; background:var(--teal-dark); color:#fff; font:inherit; font-weight:700; cursor:pointer; box-shadow:var(--shadow-soft); }
+        .cakes-more-btn:hover { background:var(--pink-coral); }
 
         .cake-card {
+            cursor: pointer;
             background: #ffffff;
             border-radius: 22px;
             overflow: hidden;
@@ -781,58 +794,6 @@
             background: var(--teal-dark);
         }
 
-        /* ================= GALLERY SECTION ================= */
-        .gallery-section {
-            padding: 60px 5% 70px;
-        }
-
-        .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-            gap: 16px;
-        }
-
-        .gallery-item {
-            border-radius: 18px;
-            overflow: hidden;
-            aspect-ratio: 1/1;
-            box-shadow: var(--shadow-card);
-            cursor: pointer;
-            position: relative;
-            background: #f8ecee;
-        }
-
-        .gallery-item img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.35s ease;
-        }
-
-        .gallery-item:hover img {
-            transform: scale(1.07);
-        }
-
-        /* ================= CAKE DETAIL / ORDER MODAL ================= */
-        body.modal-open { overflow: hidden; }
-        .modal-overlay { position:fixed; inset:0; background:rgba(32,18,48,.68); display:none; align-items:center; justify-content:center; z-index:99999; padding:14px; overflow-y:auto; backdrop-filter:blur(5px); }
-        .modal-overlay.open { display:flex; }
-        .modal-box { background:linear-gradient(145deg,#fff 0%,#fff8fc 58%,#f0fff9 100%); width:100%; max-width:560px; max-height:94vh; overflow-y:auto; border-radius:28px; padding:18px; position:relative; box-shadow:0 22px 65px rgba(0,0,0,.3); animation:popIn .25s ease; }
-        @keyframes popIn { from{transform:translateY(16px) scale(.97);opacity:0} to{transform:translateY(0) scale(1);opacity:1} }
-        .modal-close { position:absolute; top:16px; right:16px; z-index:2; background:rgba(255,255,255,.94); color:#77506b; border:1px solid #f1d6e5; width:42px;height:42px;border-radius:50%;font-size:1.25rem;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.12); }
-        .modal-cake-image-wrap { position:relative; width:100%; aspect-ratio:1/1; border-radius:22px; overflow:hidden; background:#f5edf3; }
-        .modal-cake-image { width:100%;height:100%;object-fit:cover;display:block; }
-        .modal-cake-badge { position:absolute;left:14px;top:14px;background:#ffe8f1;color:#9b376c;border:1px solid #f5c8dc;border-radius:30px;padding:8px 16px;font-weight:800; }
-        .modal-cake-info { padding:20px 8px 6px; }
-        .modal-cake-category { display:inline-block;background:#e5faf4;color:#138b78;border-radius:30px;padding:6px 13px;font-size:.9rem;font-weight:700;margin-bottom:10px; }
-        .modal-cake-title { color:#39244e;font-size:clamp(1.4rem,5vw,2rem);line-height:1.4;margin:0 0 10px;font-weight:800; }
-        .modal-cake-price { color:#079c88;font-size:1.65rem;font-weight:900;margin:0 0 14px; }
-        .modal-cake-price small { display:block;font-size:.85rem;font-weight:600;color:#746c78;margin-top:3px; }
-        .modal-cake-details { display:grid;gap:10px;margin:14px 0 20px; }
-        .modal-detail-row { background:rgba(255,255,255,.8);border:1px solid #f0dfeb;border-radius:16px;padding:12px 14px;color:#635769;line-height:1.65;overflow-wrap:anywhere; }
-        .modal-detail-row strong { color:#442d57;display:block;margin-bottom:2px; }
-        .modal-whatsapp-btn { width:100%;justify-content:center;text-decoration:none;min-height:58px;border-radius:50px;font-size:1.05rem;font-weight:800;display:flex;align-items:center;gap:10px;background:linear-gradient(90deg,#12ad7a,#18c68c);color:#fff;box-shadow:0 8px 20px rgba(18,173,122,.2); }
-        @media(max-width:480px){.modal-overlay{padding:10px}.modal-box{padding:12px;border-radius:24px;max-height:95vh}.modal-cake-image-wrap{border-radius:18px}.modal-cake-info{padding:16px 5px 5px}.modal-cake-title{padding-right:40px}}
         /* ================= FOOTER ================= */
         footer {
             background-color: var(--teal-dark);
@@ -850,9 +811,12 @@
 
         .footer-col h3 {
             font-family: 'Pacifico', cursive;
-            font-size: 1.8rem;
-            color: #ffd54f;
+            font-size: clamp(1.6rem, 9.6vw, 3rem);
+            line-height: 1.25;
+            white-space: nowrap;
+            color: #ffb3c7;
             font-weight: 400;
+            margin-top: 10px;
             margin-bottom: 12px;
         }
 
@@ -874,6 +838,51 @@
             color: #ffffff;
             text-decoration: underline;
         }
+
+        .footer-col h4.contact-title {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            position: relative;
+        }
+        .footer-col h4.contact-title::after {
+            content: "";
+            position: absolute;
+            left: 0; bottom: 0;
+            width: 52px; height: 3px;
+            border-radius: 3px;
+            background: var(--pink-coral);
+        }
+        .contact-list { display: flex; flex-direction: column; gap: 12px; max-width: 420px; }
+        .footer-col .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin: 0;
+            padding: 12px 14px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.10);
+            border-radius: 16px;
+            color: #fff;
+            text-decoration: none;
+            transition: background .25s, transform .25s, border-color .25s;
+        }
+        .footer-col a.contact-item:hover { background: rgba(255,255,255,0.16); border-color: rgba(255,213,79,0.5); text-decoration: none; transform: translateY(-2px); }
+        .ci-icon {
+            flex: 0 0 auto;
+            width: 42px; height: 42px;
+            border-radius: 50%;
+            display: inline-flex; align-items: center; justify-content: center;
+            background: #ffd54f;
+            color: var(--teal-dark);
+            font-size: 1.05rem;
+        }
+        .is-fb .ci-icon { background: #1877f2; color: #fff; font-size: 1.2rem; }
+        .is-wa .ci-icon { background: #25d366; color: #fff; font-size: 1.3rem; }
+        .ci-text { display: flex; flex-direction: column; min-width: 0; flex: 1; line-height: 1.35; }
+        .ci-text small { color: #b2dfdb; font-size: 0.78rem; margin-bottom: 2px; }
+        .ci-text span { color: #fff; font-size: 1.02rem; font-weight: 500; overflow-wrap: anywhere; }
+        .ci-arrow { color: rgba(255,255,255,0.55); font-size: 0.8rem; }
 
         .social-links {
             display: flex;
@@ -990,7 +999,58 @@
                 grid-template-columns: repeat(2, 1fr);
             }
         }
-    </style>
+    
+        /* ================= PRODUCT MODAL FIX ================= */
+        body.modal-open { overflow: hidden; }
+        .modal-overlay { position: fixed !important; inset: 0 !important; z-index: 99999 !important; display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(15,24,30,.78); overflow-y: auto; -webkit-overflow-scrolling: touch; }
+        .modal-overlay.open { display: flex !important; }
+        .modal-box { position: relative; display: grid; grid-template-columns: minmax(0,1.05fr) minmax(280px,.95fr); width: min(960px,100%); max-height: min(90vh,850px); margin: auto; overflow: hidden; border-radius: 20px; background: #fffdf9; box-shadow: 0 24px 80px rgba(0,0,0,.35); }
+        .modal-close { position: absolute; top: 12px; right: 12px; z-index: 5; display: grid; place-items: center; width: 42px; height: 42px; border: 0; border-radius: 50%; background: rgba(255,255,255,.95); color: #263238; font-size: 1.25rem; cursor: pointer; box-shadow: 0 2px 12px rgba(0,0,0,.15); }
+        .modal-cake-image-wrap { position: relative; display: flex; align-items: center; justify-content: center; min-height: 360px; max-height: 80vh; overflow: auto; background: #f5f1ed; }
+        .modal-cake-image { display: block; width: 100%; height: 100%; max-height: 80vh; object-fit: contain; cursor: zoom-in; transition: transform .25s ease; }
+        .modal-cake-image.is-zoomed { width: auto; height: auto; max-width: none; max-height: none; object-fit: initial; transform: scale(1.7); cursor: zoom-out; }
+        .modal-cake-image-wrap.is-fit { overflow: hidden; }
+        .modal-cake-image-wrap.is-fit .modal-cake-image:not(.is-zoomed) { width: 100%; height: 100%; max-width: 100%; max-height: 100%; object-fit: contain !important; transform: none; }
+        .modal-whatsapp-btn[aria-disabled="true"] { pointer-events: none; opacity: .55; cursor: not-allowed; }
+        .modal-image-tools { position: absolute; right: 12px; bottom: 12px; z-index: 3; display: flex; gap: 8px; }
+        .modal-image-tools button { display: grid; place-items: center; width: 42px; height: 42px; border: 0; border-radius: 50%; background: rgba(255,255,255,.95); color: var(--teal-dark); font-size: 1rem; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,.15); }
+        .modal-cake-badge { position: absolute; top: 14px; left: 14px; padding: 6px 12px; border-radius: 30px; background: var(--pink-coral); color: #fff; font-size: .85rem; }
+        .modal-cake-info { display: flex; flex-direction: column; gap: 12px; padding: 38px 28px 28px; overflow-y: auto; }
+        .modal-cake-category { color: var(--teal-mid); font-size: .9rem; font-weight: 600; }
+        .modal-cake-title { color: var(--text-dark); font-size: clamp(1.25rem,2.5vw,1.8rem); line-height: 1.35; }
+        .modal-cake-price { color: var(--pink-coral); font-size: 1.35rem; font-weight: 700; }
+        .modal-cake-price small { display: block; color: var(--text-muted); font-size: .85rem; font-weight: 400; }
+        .unavailable-label { color: #b42318; font-size: 1rem; }
+        .modal-cake-details { display: grid; gap: 9px; color: var(--text-muted); }
+        .modal-detail-row { display: grid; grid-template-columns: 95px 1fr; gap: 8px; padding-bottom: 8px; border-bottom: 1px solid #eee; }
+        .modal-detail-row strong { color: var(--text-dark); }
+        .modal-whatsapp-btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; margin-top: auto; padding: 13px 18px; border-radius: 10px; background: #128c4a; color: #fff !important; font-weight: 700; text-decoration: none !important; text-align: center; }
+        .modal-whatsapp-btn:hover { background: #0d713b; }
+        @media (max-width:700px) {
+          .modal-overlay { align-items: flex-start; padding: 12px; }
+          .modal-box { display: flex; flex-direction: column; width: 100%; max-height: calc(100dvh - 24px); border-radius: 16px; }
+          .modal-cake-image-wrap { flex: 0 0 auto; min-height: 0; height: min(48vh,390px); max-height: 48vh; }
+          .modal-cake-image { width: 100%; height: 100%; max-height: 48vh; }
+          .modal-cake-image.is-zoomed { max-height: none; }
+          .modal-cake-info { gap: 9px; padding: 18px 18px 20px; overflow-y: auto; }
+          .modal-close { top: 8px; right: 8px; width: 38px; height: 38px; }
+          .modal-detail-row { grid-template-columns: 82px 1fr; }
+        }
+    
+        /* Compact catalog cards: show only cake name and price */
+        .compact-cake-card { border-radius: 14px; }
+        .compact-cake-card .cake-img-wrap { height: 175px; }
+        .compact-cake-card .cake-info { padding: 9px 10px 11px; flex-grow:0; gap:3px; }
+        .compact-cake-card .cake-title { font-size: .94rem; line-height:1.28; margin:0; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; min-height:0; }
+        .compact-cake-card .compact-cake-price { font-size:.92rem; line-height:1.25; margin:0; }
+        .compact-cake-card .cake-price small { display:none; }
+        @media (max-width:480px) {
+          .compact-cake-card .cake-img-wrap { height:142px; }
+          .compact-cake-card .cake-info { padding:8px 9px 10px; }
+          .compact-cake-card .cake-title { font-size:.86rem; }
+          .compact-cake-card .compact-cake-price { font-size:.86rem; }
+        }
+\n</style>
 </head>
 <body>
 
@@ -1004,7 +1064,7 @@
             </div>
         </a>
 
-        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="মেনু খুলুন">
             <i class="fa-solid fa-bars"></i>
         </button>
 
@@ -1012,11 +1072,10 @@
             <li><a href="#home" class="active"><i class="fa-solid fa-house"></i> হোম</a></li>
             <li><a href="#our-cakes"><i class="fa-solid fa-cake-candles"></i> আমাদের কেক</a></li>
             <li><a href="#about"><i class="fa-solid fa-users"></i> আমাদের সম্পর্কে</a></li>
-            <li><a href="#gallery"><i class="fa-solid fa-images"></i> গ্যালারি</a></li>
             <li><a href="#contact"><i class="fa-solid fa-envelope"></i> যোগাযোগ</a></li>
         </ul>
 
-        <a href="#our-cakes" class="btn-order-nav" onclick="openOrderModal('Custom Cake')">
+        <a href="#our-cakes" class="btn-order-nav" onclick="event.preventDefault(); openOrderModal('Custom Cake')">
             <i class="fa-solid fa-cart-shopping"></i> অর্ডার করুন &rarr;
         </a>
     </header>
@@ -1081,7 +1140,7 @@
                 </div>
             </div>
 
-            <a href="#our-cakes" class="btn-teal">আরও জানুন &rarr;</a>
+            <a href="#our-cakes" class="btn-teal">কেক দেখুন &rarr;</a>
         </div>
 
         <div class="promo-blob-card">
@@ -1092,12 +1151,6 @@
 
     <!-- ================= OUR CAKES (CONTROLLED BY GOOGLE SHEET) ================= -->
     <section class="menu-section" id="our-cakes">
-        <div class="section-header">
-            <span>আমাদের মেনু ও প্রাইস লিস্ট</span>
-            <h2>জনপ্রিয় কেক ও প্যাস্ট্রি সমূহ</h2>
-            <p>আপনার পছন্দের ফ্লেভার ও ওজন অনুযায়ী কাস্টম অর্ডার করতে পারেন</p>
-        </div>
-
         <!-- Dynamic Filter Buttons -->
         <div class="filter-tabs" id="filter-tabs">
             <button class="filter-btn active" data-filter="All">সবগুলো</button>
@@ -1107,46 +1160,39 @@
         <div class="cakes-grid" id="cakes-grid">
             <!-- JavaScript will load cakes from Google Sheet or fallback data here -->
         </div>
-    </section>
-
-    <!-- ================= GALLERY SECTION ================= -->
-    <section class="gallery-section" id="gallery">
-        <div class="section-header">
-            <span>আমাদের কাজের ঝলক</span>
-            <h2>কাস্টমারদের ভালোবাসার গ্যালারি</h2>
-        </div>
-
-        <div class="gallery-grid" id="gallery-grid">
-            <!-- Google Sheet থেকে গ্যালারির ছবি যুক্ত হলে এখানে দেখাবে -->
-        </div>
+        <div class="cakes-more-wrap" id="cakes-more-wrap" style="display:none"><button class="cakes-more-btn" id="cakes-more-btn" onclick="showMoreCakes()">আরও কেক দেখুন</button></div>
     </section>
 
     <!-- ================= FOOTER / CONTACT ================= -->
     <footer id="contact">
         <div class="footer-grid">
             <div class="footer-col">
-                <h3>Tuli’s Cake & Pastry</h3>
-                <p>ঘরোয়া পরিবেশে সম্পূর্ণ স্বাস্থ্যসম্মত উপায়ে তৈরি ফ্রেশ ও কাস্টমাইজড কেক। জন্মদিন, অ্যানিভার্সারি বা যেকোনো উৎসবে পাশে আছি আমরা।</p>
-                <div class="social-links">
-                    <a id="footer-fb" href="https://www.facebook.com/share/14z1hxMMgdg/" target="_blank" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-                    <a id="footer-wa" href="https://wa.me/8801982561926" target="_blank" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                <h4 class="contact-title">যোগাযোগ ও ঠিকানা</h4>
+                <div class="contact-list">
+                    <div class="contact-item">
+                        <span class="ci-icon"><i class="fa-solid fa-location-dot"></i></span>
+                        <span class="ci-text"><small>ঠিকানা</small><span id="footer-address">ডুমুরিয়া, খুলনা, বাংলাদেশ</span></span>
+                    </div>
+                    <a class="contact-item is-link" id="footer-phone" href="tel:+8801982561926" aria-label="ফোন করুন">
+                        <span class="ci-icon"><i class="fa-solid fa-phone"></i></span>
+                        <span class="ci-text"><small>ফোন করুন</small><span id="footer-phone-text">01982-561926</span></span>
+                        <i class="fa-solid fa-chevron-right ci-arrow"></i>
+                    </a>
+                    <a class="contact-item is-link is-wa" id="footer-wa" href="https://wa.me/8801982561926" target="_blank" rel="noopener" aria-label="WhatsApp-এ মেসেজ করুন">
+                        <span class="ci-icon"><i class="fa-brands fa-whatsapp"></i></span>
+                        <span class="ci-text"><small>WhatsApp-এ মেসেজ করুন</small><span id="footer-wa-num">01982-561926</span></span>
+                        <i class="fa-solid fa-chevron-right ci-arrow"></i>
+                    </a>
+                    <a class="contact-item is-link is-fb" id="footer-fb" href="https://www.facebook.com/share/14z1hxMMgdg/" target="_blank" rel="noopener" aria-label="Facebook পেজ দেখুন">
+                        <span class="ci-icon"><i class="fa-brands fa-facebook-f"></i></span>
+                        <span class="ci-text"><small>Facebook পেজ</small><span>Tuli’s Cake &amp; Pastry</span></span>
+                        <i class="fa-solid fa-chevron-right ci-arrow"></i>
+                    </a>
                 </div>
             </div>
 
             <div class="footer-col">
-                <h4>গুরুত্বপূর্ণ লিংক</h4>
-                <a href="#home">Home</a>
-                <a href="#our-cakes">Our Cakes & Price</a>
-                <a href="#about">About Us</a>
-                <a href="#gallery">Photo Gallery</a>
-            </div>
-
-            <div class="footer-col">
-                <h4>যোগাযোগ ও ঠিকানা</h4>
-                <p><i class="fa-solid fa-location-dot"></i> <span id="footer-address">ডুমুরিয়া, খুলনা, বাংলাদেশ, Bangladesh</span></p>
-                <p><i class="fa-solid fa-phone"></i> <span id="footer-phone">01982-561926</span></p>
-                <p><i class="fa-brands fa-whatsapp"></i> <span id="footer-wa-num">01982-561926 (WhatsApp)</span></p>
-                <p><i class="fa-regular fa-clock"></i> <span id="footer-hours">সকাল ৯:০০ - রাত ১০:০০</span></p>
+                <h3>Tuli’s Cake & Pastry</h3>
             </div>
         </div>
 
@@ -1159,7 +1205,7 @@
     <div class="modal-overlay" id="orderModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="orderModalTitle">
         <div class="modal-box">
             <button class="modal-close" type="button" onclick="closeOrderModal()" aria-label="বন্ধ করুন"><i class="fa-solid fa-xmark"></i></button>
-            <div class="modal-cake-image-wrap"><img class="modal-cake-image" id="modalCakeImage" src="" alt=""><span class="modal-cake-badge" id="modalCakeBadge" style="display:none"></span></div>
+            <div class="modal-cake-image-wrap" id="modalCakeImageWrap"><img class="modal-cake-image" id="modalCakeImage" src="" alt=""><span class="modal-cake-badge" id="modalCakeBadge" style="display:none"></span><div class="modal-image-tools"><button type="button" id="modalZoomBtn" aria-label="ছবি জুম করুন" title="Zoom"><i class="fa-solid fa-magnifying-glass-plus"></i></button><button type="button" id="modalFitBtn" aria-label="ছবি সম্পূর্ণ দেখুন" title="Fit"><i class="fa-solid fa-expand"></i></button></div></div>
             <div class="modal-cake-info">
                 <span class="modal-cake-category" id="modalCakeCategory"></span>
                 <h3 class="modal-cake-title" id="orderModalTitle"></h3>
@@ -1185,8 +1231,6 @@
             // ২. ওয়েবসাইটের সেটিংস: ঠিকানা, ফোন, WhatsApp, FB লিংক, ব্যানার লেখা (Settings Tab CSV Link)
             SETTINGS_CSV_URL: "",
 
-            // ৩. গ্যালারি ছবির শীট (Gallery Tab CSV Link - ঐচ্ছিক)
-            GALLERY_CSV_URL: ""
         };
 
         // ডিফল্ট সেটিংস (যতক্ষণ না গুগল শীট লিংক যুক্ত করা হচ্ছে, এই তথ্যগুলো দেখাবে)
@@ -1653,14 +1697,52 @@
             }
 ];
 
-        // ডিফল্ট গ্যালারি ফটো লিস্ট
-        let GALLERY_DATA = [];
-
         document.getElementById('year').textContent = new Date().getFullYear();
 
-        document.getElementById('mobileMenuBtn').addEventListener('click', () => {
-            document.getElementById('navLinks').classList.toggle('show');
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        function closeMobileMenu() {
+            navLinks.classList.remove('show');
+            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+            const icon = mobileMenuBtn.querySelector('i');
+            if (icon) icon.className = 'fa-solid fa-bars';
+        }
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        mobileMenuBtn.addEventListener('click', () => {
+            const isOpen = navLinks.classList.toggle('show');
+            mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+            const icon = mobileMenuBtn.querySelector('i');
+            if (icon) icon.className = isOpen ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
         });
+        navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMobileMenu));
+        document.addEventListener('click', event => {
+            if (!navLinks.contains(event.target) && !mobileMenuBtn.contains(event.target)) closeMobileMenu();
+        });
+        document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMobileMenu(); });
+        const modalCakeImage = document.getElementById('modalCakeImage');
+        const modalCakeImageWrap = document.getElementById('modalCakeImageWrap');
+        document.getElementById('modalZoomBtn').addEventListener('click', () => modalCakeImage.classList.toggle('is-zoomed'));
+        document.getElementById('modalFitBtn').addEventListener('click', () => {
+            modalCakeImage.classList.remove('is-zoomed');
+            modalCakeImage.style.objectFit = 'contain';
+            modalCakeImageWrap.classList.add('is-fit');
+        });
+        modalCakeImage.addEventListener('click', () => modalCakeImage.classList.toggle('is-zoomed'));
+
+        // ফোন নম্বর থেকে সঠিক tel: লিংক (01XXXXXXXXX, 8801XXXXXXXXX বা +8801XXXXXXXXX — সব ফরম্যাটে কাজ করবে)
+        function telHref(phone) {
+            let d = String(phone || '').replace(/[^0-9]/g, '');
+            if (!d) return '#';
+            if (d.startsWith('880')) return 'tel:+' + d;
+            if (d.startsWith('0')) return 'tel:+88' + d;
+            return 'tel:+880' + d;
+        }
+        // Google Drive শেয়ার লিংক হলে সরাসরি দেখানোর উপযোগী লিংকে রূপান্তর
+        function normalizeImageUrl(url) {
+            const u = String(url || '').trim();
+            const m = u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:[^#]*&)?id=)([\w-]+)/);
+            return m ? 'https://drive.google.com/thumbnail?id=' + m[1] + '&sz=w1200' : u;
+        }
 
         function applySiteSettings() {
             // Header/contact elements removed from the layout are optional; update only those still present.
@@ -1668,9 +1750,9 @@
             const setHtml = (id, value) => { const el = document.getElementById(id); if (el) el.innerHTML = value ?? ''; };
             const setHref = (id, value) => { const el = document.getElementById(id); if (el) el.href = value ?? '#'; };
 
-            setHtml('site-address', `<i class="fa-solid fa-location-dot"></i> ${SITE_DATA.address}`);
+            setHtml('site-address', `<i class="fa-solid fa-location-dot"></i> ${modalEscape(SITE_DATA.address)}`);
             setText('site-phone-text', SITE_DATA.phone);
-            setHref('site-phone-link', `tel:+88${(SITE_DATA.phone || '').replace(/[^0-9]/g, '')}`);
+            setHref('site-phone-link', telHref(SITE_DATA.phone));
             setHref('site-fb-link', SITE_DATA.facebook);
             setText('site-tagline', SITE_DATA.tagline);
             setText('site-brand-name', SITE_DATA.brand_name);
@@ -1688,59 +1770,64 @@
             setHref('floating-wa-btn', waUrl);
             setHref('footer-fb', SITE_DATA.facebook);
             setText('footer-address', SITE_DATA.address);
-            setText('footer-phone', SITE_DATA.phone);
-            setText('footer-wa-num', `${SITE_DATA.phone} (WhatsApp)`);
-            setText('footer-hours', SITE_DATA.hours);
+            setText('footer-phone-text', SITE_DATA.phone);
+            const footerPhoneLink = document.getElementById('footer-phone');
+            if (footerPhoneLink && SITE_DATA.phone) footerPhoneLink.href = telHref(SITE_DATA.phone);
+            setText('footer-wa-num', SITE_DATA.phone);
+            
             document.querySelectorAll('.hero-photo-grid img').forEach((img, index) => {
                 const url = SITE_DATA['hero_image_' + (index + 1)];
-                if (url) img.src = url;
+                if (url) img.src = normalizeImageUrl(url);
             });
             for (let i = 1; i <= 4; i++) setText('about_feature_' + i, SITE_DATA['about_feature_' + i]);
         }
 
-        function renderCakes(filter = 'All') {
+        let cakesDisplayLimit = 10;
+        let currentCakeFilter = 'All';
+        function renderCakes(filter = 'All', keepLimit = false) {
+            if (!keepLimit) cakesDisplayLimit = 10;
+            currentCakeFilter = filter;
             const grid = document.getElementById('cakes-grid');
-            const availableCakes = CAKES_DATA.filter(c => (c.available || 'Yes').toLowerCase() !== 'no');
-            
-            const categories = ['All', ...new Set(availableCakes.map(c => c.category).filter(Boolean))];
+            const visibleCakes = CAKES_DATA;
+            const categories = ['All', ...new Set(visibleCakes.map(c => c.category).filter(Boolean))];
             const tabsContainer = document.getElementById('filter-tabs');
             tabsContainer.innerHTML = categories.map(cat => `
-                <button class="filter-btn ${cat === filter ? 'active' : ''}" onclick="renderCakes('${cat}')">
-                    ${cat === 'All' ? 'সবগুলো' : cat}
+                <button class="filter-btn ${cat === filter ? 'active' : ''}" data-cat="${modalEscape(cat)}" onclick="renderCakes(this.dataset.cat)">
+                    ${cat === 'All' ? 'সবগুলো' : modalEscape(cat)}
                 </button>
             `).join('');
 
             const filtered = filter === 'All' 
-                ? availableCakes 
-                : availableCakes.filter(c => c.category.toLowerCase() === filter.toLowerCase());
+                ? visibleCakes 
+                : visibleCakes.filter(c => String(c.category || '').toLowerCase() === filter.toLowerCase());
 
             if (filtered.length === 0) {
                 grid.innerHTML = `<p style="text-align:center; grid-column:1/-1; color:#666;">এই ক্যাটাগরিতে কোনো কেক পাওয়া যায়নি।</p>`;
                 return;
             }
 
-            grid.innerHTML = filtered.map(cake => `
-                <div class="cake-card">
+            const shown = filtered.slice(0, cakesDisplayLimit);
+            grid.innerHTML = shown.map(cake => `
+                <div class="cake-card compact-cake-card" role="button" tabindex="0" aria-label="${modalEscape(cake.name || 'কেকের বিস্তারিত দেখুন')}" onclick="openOrderModal(${CAKES_DATA.indexOf(cake)})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openOrderModal(${CAKES_DATA.indexOf(cake)});}">
                     <div class="cake-img-wrap">
-                        ${cake.badge ? `<span class="cake-badge">${cake.badge}</span>` : ''}
-                        <img src="${cake.image}" alt="${cake.name}" onerror="this.style.display='none'">
+                        <img src="${modalEscape(cake.image)}" alt="${modalEscape(cake.name || 'Cake')}" loading="lazy" onerror="this.style.display='none'">
                     </div>
-                    <div class="cake-info">
-                        <span class="cake-cat-tag">${cake.category}</span>
-                        <h3 class="cake-title">${cake.name}</h3>
-                        <p class="cake-flavors"><strong>ফ্লেভার:</strong> ${cake.flavors}</p>
-                        <div class="cake-bottom">
-                            <div class="cake-price">
-                                ৳ ${cake.price}
-                                <small>${cake.unit || 'প্রতি পাউন্ড'}</small>
-                            </div>
-                            <button class="btn-wa-card" onclick="openOrderModal(${CAKES_DATA.indexOf(cake)})">
-                                <i class="fa-brands fa-whatsapp"></i> অর্ডার
-                            </button>
+                    <div class="cake-info compact-cake-info">
+                        <h3 class="cake-title">${modalEscape(cake.name || '')}</h3>
+                        <div class="cake-price compact-cake-price">
+                            ${String(cake.available || 'Yes').toLowerCase() === 'no' ? '<span class="not-available">Not available</span>' : (String(cake.price || '').includes('যোগাযোগ') ? modalEscape(cake.price) : `৳ ${modalEscape(cake.price || 'দাম জানতে যোগাযোগ করুন')}`)}
                         </div>
                     </div>
                 </div>
             `).join('');
+            const moreWrap = document.getElementById('cakes-more-wrap');
+            const moreBtn = document.getElementById('cakes-more-btn');
+            moreWrap.style.display = filtered.length > shown.length ? 'flex' : 'none';
+            moreBtn.textContent = filtered.length - shown.length > 10 ? 'আরও ১০টি কেক দেখুন' : 'বাকি কেকগুলো দেখুন';
+        }
+        function showMoreCakes() {
+            cakesDisplayLimit += 10;
+            renderCakes(currentCakeFilter, true);
         }
 
         function filterByCategory(categoryName) {
@@ -1748,34 +1835,83 @@
             document.getElementById('our-cakes').scrollIntoView({ behavior: 'smooth' });
         }
 
-        function renderGallery() {
-            const gallerySection = document.getElementById('gallery');
-            const gGrid = document.getElementById('gallery-grid');
-            gallerySection.style.display = GALLERY_DATA.length ? '' : 'none';
-            gGrid.innerHTML = GALLERY_DATA.map((item, idx) => `
-                <div class="gallery-item">
-                    <img src="${item.image}" alt="${item.caption || 'Cake Photo'}" onerror="this.src='https://placehold.co/400x400/e0f2f1/006666?text=Gallery+${idx+1}'">
-                </div>
-            `).join('');
+        function modalEscape(value) { return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch])); }
+        let modalReturnFocusElement = null;
+        const MODAL_FALLBACK_IMAGE = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
+            '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600"><rect width="800" height="600" fill="#f5f1ed"/><g fill="#9b8b82" text-anchor="middle" font-family="sans-serif"><text x="400" y="285" font-size="34">ছবিটি পাওয়া যায়নি</text><text x="400" y="330" font-size="22">Tuli’s Cake &amp; Pastry</text></g></svg>'
+        );
+
+        // প্রতিটি কেকের নিজস্ব লিংক: ?cake=<id বা নাম> — খুললে সরাসরি ওই কেকের পপআপ খোলে
+        const SITE_PUBLIC_URL = 'https://homemadecakes.github.io/Pastrys/';
+        function cakeShareUrl(cake) {
+            let base = SITE_PUBLIC_URL;
+            if (/^https?:$/.test(location.protocol) && !/^(localhost|127\.)/.test(location.hostname)) base = location.origin + location.pathname;
+            const key = String(cake.id || '').trim() || String(cake.name || '').trim();
+            return base + '?cake=' + encodeURIComponent(key);
+        }
+        let cakeDeepLinkHandled = false;
+        function handleCakeDeepLink() {
+            if (cakeDeepLinkHandled) return;
+            cakeDeepLinkHandled = true;
+            let key = '';
+            try { key = new URLSearchParams(location.search).get('cake') || ''; } catch (e) {}
+            key = key.trim();
+            if (!key) return;
+            let idx = CAKES_DATA.findIndex(c => String(c.id || '').trim() === key);
+            if (idx < 0) idx = CAKES_DATA.findIndex(c => String(c.name || '').trim() === key);
+            if (idx >= 0) {
+                document.getElementById('our-cakes').scrollIntoView();
+                openOrderModal(idx);
+            }
         }
 
-        function modalEscape(value) { return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch])); }
         function openOrderModal(cakeIndex = null) {
             const modal = document.getElementById('orderModal');
+            if (!modal) return;
+            modalReturnFocusElement = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+            const isCustomCake = cakeIndex === 'Custom Cake';
             const cake = Number.isInteger(cakeIndex) ? CAKES_DATA[cakeIndex] : null;
             const phone = (SITE_DATA.whatsapp || '8801982561926').replace(/[^0-9]/g, '');
             const title = document.getElementById('orderModalTitle');
             const image = document.getElementById('modalCakeImage');
+            const imageWrap = document.getElementById('modalCakeImageWrap');
             const badge = document.getElementById('modalCakeBadge');
             const category = document.getElementById('modalCakeCategory');
             const price = document.getElementById('modalCakePrice');
             const details = document.getElementById('modalCakeDetails');
-            if (cake) {
+            const orderLink = document.getElementById('orderWhatsAppLink');
+
+            image.classList.remove('is-zoomed');
+            image.style.objectFit = 'contain';
+            imageWrap.classList.add('is-fit');
+            image.onerror = function () {
+                this.onerror = null;
+                this.src = MODAL_FALLBACK_IMAGE;
+                this.alt = 'ছবি পাওয়া যায়নি';
+            };
+
+            if (isCustomCake) {
+                title.textContent = 'কাস্টম কেক অর্ডার';
+                image.src = MODAL_FALLBACK_IMAGE;
+                image.alt = 'কাস্টম কেক';
+                category.textContent = 'আপনার পছন্দমতো ডিজাইন';
+                badge.style.display = 'none';
+                price.textContent = '';
+                details.innerHTML = '<div class="modal-detail-row"><strong>কাস্টমাইজ</strong><span>ডিজাইন, ফ্লেভার, ওজন ও প্রয়োজনীয় বিবরণ WhatsApp-এ জানান।</span></div>';
+                const message = 'আসসালামু আলাইকুম, আমি একটি কাস্টম কেক অর্ডার করতে চাই। ডিজাইন, ফ্লেভার ও ওজন নিয়ে আলোচনা করতে চাই।';
+                orderLink.href = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+                orderLink.style.display = 'inline-flex';
+                orderLink.removeAttribute('aria-disabled');
+                orderLink.removeAttribute('tabindex');
+            } else if (cake) {
                 title.textContent = cake.name || 'কেক';
-                image.src = cake.image || ''; image.alt = cake.name || 'Cake';
+                image.src = cake.image || MODAL_FALLBACK_IMAGE;
+                image.alt = cake.name || 'Cake';
                 category.textContent = cake.category || 'কেক';
-                badge.textContent = cake.badge || ''; badge.style.display = cake.badge ? '' : 'none';
-                price.innerHTML = `${modalEscape(cake.price || 'দাম জানতে যোগাযোগ করুন')}<small>${modalEscape(cake.unit || 'প্রতি পাউন্ড')}</small>`;
+                badge.textContent = cake.badge || '';
+                badge.style.display = cake.badge ? '' : 'none';
+                const isUnavailable = ['no', 'false'].includes(String(cake.available ?? 'Yes').trim().toLowerCase());
+                price.innerHTML = isUnavailable ? '<span class="unavailable-label">Not available</span>' : `${modalEscape(cake.price || 'দাম জানতে যোগাযোগ করুন')}<small>${modalEscape(cake.unit || 'প্রতি পাউন্ড')}</small>`;
                 const rows = [];
                 if (cake.flavors) rows.push(`<div class="modal-detail-row"><strong>ফ্লেভার</strong>${modalEscape(cake.flavors)}</div>`);
                 if (cake.description) rows.push(`<div class="modal-detail-row"><strong>বিস্তারিত</strong>${modalEscape(cake.description)}</div>`);
@@ -1783,22 +1919,52 @@
                 if (cake.size) rows.push(`<div class="modal-detail-row"><strong>সাইজ</strong>${modalEscape(cake.size)}</div>`);
                 if (cake.customization) rows.push(`<div class="modal-detail-row"><strong>কাস্টমাইজেশন</strong>${modalEscape(cake.customization)}</div>`);
                 details.innerHTML = rows.join('');
-                const message = `আসসালামু আলাইকুম, আমি এই কেকটি অর্ডার/বিস্তারিত জানতে চাই।\n\nকেক: ${cake.name || ''}\nক্যাটাগরি: ${cake.category || ''}\nদাম: ${cake.price || 'দাম জানতে যোগাযোগ করুন'}\n${cake.unit || ''}\nফ্লেভার: ${cake.flavors || 'উল্লেখ নেই'}${cake.description ? '\nবিস্তারিত: '+cake.description : ''}`;
-                document.getElementById('orderWhatsAppLink').href = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+
+                if (isUnavailable) {
+                    orderLink.href = '#';
+                    orderLink.style.display = 'none';
+                    orderLink.setAttribute('aria-disabled', 'true');
+                    orderLink.setAttribute('tabindex', '-1');
+                } else {
+                    const priceText = String(cake.price || '').trim();
+                    const hasPrice = priceText && !priceText.includes('যোগাযোগ');
+                    const message = `আসসালামু আলাইকুম, ${cake.name || 'এই কেকটি'} অর্ডার করতে চাই।` +
+                        (hasPrice ? ` দাম: ${priceText}${cake.unit && !String(cake.unit).includes('যোগাযোগ') ? ' ' + cake.unit : ''}।` : '') +
+                        `\nকেকের লিংক: ${cakeShareUrl(cake)}`;
+                    orderLink.href = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+                    orderLink.style.display = 'inline-flex';
+                    orderLink.removeAttribute('aria-disabled');
+                    orderLink.removeAttribute('tabindex');
+                }
             } else {
-                title.textContent = 'কেক অর্ডার করতে চান?'; image.src=''; category.textContent=''; badge.style.display='none'; price.textContent=''; details.innerHTML='';
-                document.getElementById('orderWhatsAppLink').href = `https://wa.me/${phone}?text=${encodeURIComponent('আসসালামু আলাইকুম, আমি কেক অর্ডার করতে চাই।')}`;
+                title.textContent = 'কেক অর্ডার করতে চান?';
+                image.src = MODAL_FALLBACK_IMAGE;
+                image.alt = 'Tuli’s Cake & Pastry';
+                category.textContent = '';
+                badge.style.display = 'none';
+                price.textContent = '';
+                details.innerHTML = '';
+                orderLink.href = `https://wa.me/${phone}?text=${encodeURIComponent('আসসালামু আলাইকুম, আমি কেক অর্ডার করতে চাই।')}`;
+                orderLink.style.display = 'inline-flex';
+                orderLink.removeAttribute('aria-disabled');
+                orderLink.removeAttribute('tabindex');
             }
-            modal.classList.add('open'); modal.setAttribute('aria-hidden','false'); document.body.classList.add('modal-open');
-            const closeButton=modal.querySelector('.modal-close'); if(closeButton) closeButton.focus();
+
+            modal.classList.add('open');
+            modal.setAttribute('aria-hidden', 'false');
+            document.body.classList.add('modal-open');
+            const closeButton = modal.querySelector('.modal-close');
+            if (closeButton) closeButton.focus();
         }
 
         function closeOrderModal() {
             const modal = document.getElementById('orderModal');
-            if (!modal) return;
+            if (!modal || !modal.classList.contains('open')) return;
             modal.classList.remove('open');
             modal.setAttribute('aria-hidden', 'true');
             document.body.classList.remove('modal-open');
+            if (modalReturnFocusElement && typeof modalReturnFocusElement.focus === 'function') modalReturnFocusElement.focus();
+            modalReturnFocusElement = null;
         }
 
         document.addEventListener('click', function(event) {
@@ -1806,7 +1972,23 @@
             if (modal && event.target === modal) closeOrderModal();
         });
         document.addEventListener('keydown', function(event) {
-            if (event.key === 'Escape') closeOrderModal();
+            const modal = document.getElementById('orderModal');
+            if (!modal || !modal.classList.contains('open')) return;
+            if (event.key === 'Escape') {
+                event.preventDefault();
+                closeOrderModal();
+                return;
+            }
+            if (event.key === 'Tab') {
+                const focusable = [...modal.querySelectorAll('a[href]:not([aria-disabled="true"]), button:not([disabled]), [tabindex]:not([tabindex="-1"])')].filter(el => el.offsetParent !== null);
+                if (!focusable.length) return;
+                const first = focusable[0], last = focusable[focusable.length - 1];
+                if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+                else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+            }
+        });
+        document.getElementById('orderWhatsAppLink').addEventListener('click', function(event) {
+            if (this.getAttribute('aria-disabled') === 'true') event.preventDefault();
         });
 
         // Google Sheets JSON API loader (Apps Script Web App)
@@ -1814,7 +1996,7 @@
 
         async function loadFromGoogleSheets() {
             try {
-                const response = await fetch(GOOGLE_SHEETS_API_URL, { cache: 'no-store' });
+                const response = await fetch(GOOGLE_SHEETS_API_URL, { cache: 'no-store', signal: (typeof AbortSignal !== 'undefined' && AbortSignal.timeout) ? AbortSignal.timeout(20000) : undefined });
                 if (!response.ok) throw new Error('API HTTP status: ' + response.status);
                 const data = await response.json();
                 if (!data || data.success !== true) throw new Error(data && data.error ? data.error : 'Invalid API response');
@@ -1844,7 +2026,7 @@
                             name: String(c.name || fallback.name || '').trim(),
                             category: String(c.category || fallback.category || 'অন্যান্য').trim(),
                             price: c.price != null && String(c.price).trim() !== '' ? String(c.price).trim() : (fallback.price || 'দাম জানতে যোগাযোগ করুন'),
-                            image: String(c.image || fallback.image || '').trim(),
+                            image: normalizeImageUrl(c.image || fallback.image || ''),
                             flavors: String(c.flavors || fallback.flavors || '').trim(),
                             description: String(c.description || fallback.description || '').trim(),
                             badge: String(c.badge || fallback.badge || '').trim(),
@@ -1855,13 +2037,6 @@
                     if (mapped.length) { CAKES_DATA = mapped; renderCakes('All'); }
                 }
 
-                // Gallery images are optional and only replace the local gallery when present.
-                if (Array.isArray(data.gallery) && data.gallery.length) {
-                    const photos = data.gallery.filter(x => x && String(x.image || '').trim()).map(x => ({
-                        image: String(x.image).trim(), caption: String(x.caption || '').trim()
-                    }));
-                    if (photos.length) { GALLERY_DATA = photos; renderGallery(); }
-                }
                 console.info('Google Sheets API connected successfully.');
             } catch (error) {
                 console.warn('Google Sheets API connection failed; using built-in website data.', error);
@@ -1870,8 +2045,7 @@
 
         applySiteSettings();
         renderCakes('All');
-        renderGallery();
-        loadFromGoogleSheets();
+        loadFromGoogleSheets().finally(handleCakeDeepLink);
     </script>
 </body>
 </html>
